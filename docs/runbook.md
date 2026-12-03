@@ -7,7 +7,7 @@ npm install
 npm run dev
 ```
 
-The app listens on port 43123. With no `DATABASE_URL`, SQLite is created at `data/dev.sqlite` and DEMO questions are seeded.
+The app listens on port 43123. With no `DATABASE_URL`, SQLite is created at `data/dev.sqlite` and DEMO questions are seeded. On Vercel, where `/var/task` is read-only, that file is `/tmp/project-forecast/data.sqlite` unless `SQLITE_PATH` is set. `/tmp` is ephemeral per instance.
 
 Sign in with any handle of 3–20 letters, numbers, or underscores. To open `/admin`, enter the admin secret on the sign-in form. Outside production the default secret is `dev-admin-secret`.
 
@@ -17,8 +17,8 @@ See `env.example`.
 
 | Variable | Role |
 | --- | --- |
-| DATABASE_URL | Postgres connection. Unset uses SQLite. |
-| SESSION_SECRET | HMAC key for the session cookie. Required in production. |
+| DATABASE_URL | Postgres connection. Unset uses SQLite (`data/dev.sqlite`, or `/tmp/project-forecast/data.sqlite` on Vercel). |
+| SESSION_SECRET | HMAC key for the session cookie. Public reads work without it. Sign-in needs it in production. |
 | ADMIN_SECRET | Editor elevation. Required for a real admin in production. |
 | ADMIN_HANDLES | Handles that are always admins. |
 | DEMO_MODE | `true` or `false`. Unset follows whether `DATABASE_URL` is empty. |
@@ -55,7 +55,8 @@ Build with `npm run build` and start with `npm start` (port 43123). Provide `SES
 
 ## Troubleshooting
 
-- `SESSION_SECRET is required` — production without the env var.
+- `SESSION_SECRET is not configured` — production sign-in before the secret is set. Reads of `/api/questions`, `/api/ranks`, and `/api/me` still succeed.
+- `ENOENT ... /var/task/data` — an old build writing SQLite into the read-only app directory. Current builds use `/tmp/project-forecast/data.sqlite`.
 - Late call — `now >= close_at` or the question is not OPEN.
 - Duplicate call — the player already locked that question.
 - Invite 410 — expired or revoked.

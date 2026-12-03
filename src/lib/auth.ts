@@ -8,11 +8,10 @@ export interface SessionPayload {
   exp: number;
 }
 
-export function sessionSecret(): string {
+/** Null in production when unset, so public reads do not crash before the secret is configured. */
+export function sessionSecret(): string | null {
   if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
-  if (process.env.NODE_ENV === "production") {
-    throw new AppError(500, "config", "SESSION_SECRET is required in production.");
-  }
+  if (process.env.NODE_ENV === "production") return null;
   return "dev-session-secret";
 }
 
@@ -40,17 +39,20 @@ export function shouldBeAdmin(handle: string, providedSecret?: string | null): b
 }
 
 export function signSession(uid: string, now = Date.now()): string {
+  const secret = sessionSecret();
+  if (!secret) throw new AppError(503, "config", "SESSION_SECRET is not configured.");
   const payload: SessionPayload = { uid, exp: now + 7 * 24 * 60 * 60 * 1000 };
   const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
-  const sig = createHmac("sha256", sessionSecret()).update(body).digest("base64url");
+  const sig = createHmac("sha256", secret).update(body).digest("base64url");
   return `${body}.${sig}`;
 }
 
 export function readSession(token: string | null | undefined): SessionPayload | null {
-  if (!token) return null;
+  const secret = sessionSecret();
+  if (!secret || !token) return null;
   const [body, sig] = token.split(".");
   if (!body || !sig) return null;
-  const expected = createHmac("sha256", sessionSecret()).update(body).digest("base64url");
+  const expected = createHmac("sha256", secret).update(body).digest("base64url");
   if (!safeEqual(sig, expected)) return null;
   try {
     const data = JSON.parse(Buffer.from(body, "base64url").toString()) as SessionPayload;

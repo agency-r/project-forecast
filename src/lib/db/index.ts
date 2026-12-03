@@ -1,10 +1,13 @@
-import { readFileSync } from "node:fs";
-import { mkdirSync } from "node:fs";
+import { accessSync, constants, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { PROOF_MARKET } from "@/lib/solana/constants";
 import { pointsFor, brierLoss, utcWeekStart, utcDay, addUtcDays } from "@/lib/scoring";
+import { POSTGRES_MIGRATION_SQL, SQLITE_SCHEMA_SQL } from "./bundled-sql";
 import type { Db, Dialect } from "./types";
+
+/** Writable on Vercel serverless. /var/task is read-only. */
+export const SERVERLESS_SQLITE_PATH = "/tmp/project-forecast/data.sqlite";
 
 type Row = Record<string, unknown>;
 
@@ -115,8 +118,44 @@ class PostgresDb implements Db {
   }
 }
 
+function readIfPresent(path: string): string | null {
+  try {
+    return readFileSync(path, "utf8");
+  } catch {
+    return null;
+  }
+}
+
 function sqliteSchema(): string {
-  return readFileSync(join(process.cwd(), "src/lib/db/schema.sqlite.sql"), "utf8");
+  return readIfPresent(join(process.cwd(), "src/lib/db/schema.sqlite.sql")) ?? SQLITE_SCHEMA_SQL;
+}
+
+export function directoryIsWritable(directory: string): boolean {
+  try {
+    mkdirSync(directory, { recursive: true });
+    accessSync(directory, constants.W_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Default SQLite location.
+ * An explicit SQLITE_PATH always wins.
+ * On Vercel, or when ./data cannot be created, use /tmp so the read-only
+ * /var/task filesystem does not crash API routes.
+ */
+export function resolveSqlitePath(
+  env: Record<string, string | undefined> = process.env,
+  cwd = process.cwd(),
+  canWrite: (directory: string) => boolean = directoryIsWritable,
+): string {
+  if (env.SQLITE_PATH) return env.SQLITE_PATH;
+  if (env.VERCEL === "1") return SERVERLESS_SQLITE_PATH;
+  const localDir = join(cwd, "data");
+  if (!canWrite(localDir)) return SERVERLESS_SQLITE_PATH;
+  return join(localDir, "dev.sqlite");
 }
 
 export function createSqliteMemory(): Db {
@@ -138,7 +177,7 @@ export async function createPostgres(connectionString: string): Promise<Db> {
   pool.on("connect", (client) => {
     void client.query("select set_config('app.role', 'service', false)");
   });
-  const sql = readFileSync(join(process.cwd(), "supabase/migrations/0001_init.sql"), "utf8");
+  const sql = readIfPresent(join(process.cwd(), "supabase/migrations/0001_init.sql")) ?? POSTGRES_MIGRATION_SQL;
   const client = await pool.connect();
   try {
     await client.query(sql);
@@ -176,7 +215,7 @@ export function openStore(): Promise<Db> {
       const url = process.env.DATABASE_URL;
       const db = url
         ? await createPostgres(url)
-        : createSqliteFile(process.env.SQLITE_PATH || join(process.cwd(), "data/dev.sqlite"));
+        : createSqliteFile(resolveSqlitePath());
       if (isDemoMode()) {
         await seedDemoIfEmpty(db);
         await linkVerifiedDevnetMarket(db);
