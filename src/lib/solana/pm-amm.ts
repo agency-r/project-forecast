@@ -7,14 +7,21 @@
  * Units: send.swap and send.redeemPair take raw 6-decimal amounts.
  * send.createMarket takes human mUSDC. This module's quoteMarket takes raw units.
  * Collateral is devnet mUSDC. It has no monetary value.
+ *
+ * Duration: the kit documents markets as ">= 300 s", but a create with
+ * durationSecs 300 lands endTs - blockTime === 300 and fails
+ * InvalidDuration (6012). createDevnetMarket requires an integer >= 330
+ * (301s floor plus clock-skew buffer). See docs/verification.md.
  */
 import { AnchorProvider } from "@anchor-lang/core";
 import { PmAmmClient, type SwapDirection } from "@pm-amm/sdk";
 import { Connection, PublicKey, type Transaction, type VersionedTransaction } from "@solana/web3.js";
 import { musdcMint, programId, solanaRpcUrl } from "./constants";
+import { assertMarketDuration, createDevnetMarket, MIN_MARKET_DURATION_SECS } from "./duration";
 import { fetchMarkets, marketState, minOutput, quoteSwap } from "./pm-amm-helpers";
 
 export { fetchMarkets, marketState, minOutput, quoteSwap };
+export { assertMarketDuration, createDevnetMarket, MIN_MARKET_DURATION_SECS };
 export type { SwapDirection };
 
 export interface SigningWallet {

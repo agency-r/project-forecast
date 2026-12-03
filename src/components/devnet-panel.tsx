@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Connection, PublicKey, type Transaction, type VersionedTransaction } from "@solana/web3.js";
 import { api, ApiError } from "@/lib/client";
-import { DEVNET_RPC } from "@/lib/solana/constants";
+import { DEVNET_RPC, PROOF_MARKET } from "@/lib/solana/constants";
 import { clientFromWallet, marketState, minOutput, quoteSwap, type SwapDirection } from "@/lib/solana/pm-amm";
 import { useBurnerWallet } from "@/lib/solana/useBurnerWallet";
 import type { PmAmmClient } from "@pm-amm/sdk";
@@ -168,6 +168,11 @@ export function DevnetPanel({ questionId, marketPubkey }: { questionId: string; 
       <p className="mt-2 text-sm leading-6 text-ink-soft">
         This panel trades the pm-AMM on Solana devnet. It is separate from free-play points. mUSDC is play money. A forecast is never implied to be on-chain.
       </p>
+      {market === PROOF_MARKET ? (
+        <p className="mt-3 break-words text-sm leading-6">
+          Linked market {PROOF_MARKET} is a finalized devnet proof (resolved YES). It is not a live book for this free-play question. Evidence is in docs/solana-evidence.md.
+        </p>
+      ) : null}
       <div className="mt-4 flex gap-2">
         <Button variant={mode === "burner" ? "primary" : "secondary"} onClick={() => setMode("burner")}>
           Burner wallet

@@ -60,10 +60,10 @@ export function ForecastCard({
     }
     setReferenceError(null);
     try {
-      const data = await api<{ price: number; note: string }>(
+      const data = await api<{ price: number; resolved?: boolean; winner?: "yes" | "no" | null }>(
         `/api/chain/quote?market=${encodeURIComponent(question.marketPubkey)}`,
       );
-      setReference(`${Math.round(data.price * 1000) / 10}% YES on devnet`);
+      setReference(describeReference(data));
     } catch (err) {
       setReferenceError(err instanceof ApiError ? err.message : "Devnet reference is unavailable.");
     }
@@ -103,9 +103,11 @@ export function ForecastCard({
   useEffect(() => {
     if (!mine || !question.marketPubkey) return;
     let cancelled = false;
-    api<{ price: number }>(`/api/chain/quote?market=${encodeURIComponent(question.marketPubkey)}`)
+    api<{ price: number; resolved?: boolean; winner?: "yes" | "no" | null }>(
+      `/api/chain/quote?market=${encodeURIComponent(question.marketPubkey)}`,
+    )
       .then((data) => {
-        if (!cancelled) setReference(`${Math.round(data.price * 1000) / 10}% YES on devnet`);
+        if (!cancelled) setReference(describeReference(data));
       })
       .catch((err: unknown) => {
         if (!cancelled) setReferenceError(err instanceof ApiError ? err.message : "Devnet reference is unavailable.");
@@ -203,6 +205,15 @@ export function ForecastCard({
       )}
     </article>
   );
+}
+
+function describeReference(data: { price: number; resolved?: boolean; winner?: "yes" | "no" | null }) {
+  const percent = `${Math.round(data.price * 1000) / 10}% YES`;
+  if (data.resolved) {
+    const side = data.winner === "yes" ? "YES" : data.winner === "no" ? "NO" : "unspecified";
+    return `${percent}. Resolved devnet proof (${side}). Test mUSDC has zero monetary value. This is not your forecast.`;
+  }
+  return `${percent} on devnet`;
 }
 
 function DistributionChart({ distribution, yours }: { distribution: Distribution | null; yours: number }) {

@@ -51,7 +51,7 @@ Receipts start private, with no alias and no chain link. A public receipt shows 
 
 ## Chain
 
-`src/lib/solana/pm-amm.ts` wraps `@pm-amm/sdk` plus the sponsor helpers copied into `src/lib/solana/pm-amm-helpers.ts` (`quoteSwap`, `minOutput`, `marketState`, `fetchMarkets`). Quotes include accrued `L_eff` and the 2% fee. `send.swap` amounts are raw 6-decimal units.
+`src/lib/solana/pm-amm.ts` wraps `@pm-amm/sdk@0.2.0` plus the sponsor helpers copied into `src/lib/solana/pm-amm-helpers.ts` (`quoteSwap`, `minOutput`, `marketState`, `fetchMarkets`). Quotes include accrued `L_eff` and the 2% fee. `send.swap` amounts are raw 6-decimal units. `createDevnetMarket` refuses `durationSecs` below 330 because a live create at exactly 300 failed with `InvalidDuration` (6012). The verified market is `Ch9TEj2eXR254ZEqQpHse2nARAFwuq6iE9LPBiGTmLMH` (`docs/solana-evidence.md`). DEMO question `bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1` links that resolved proof so judges can read real devnet state. It is not the free-play outcome.
 
 `POST /api/chain/verify` fetches the signature from the configured devnet RPC (`getTransaction`, commitment confirmed). It rejects any other cluster, a non-devnet RPC host, a missing program id, a discriminator mismatch, a market that is not in the instruction, a signer who did not sign, a failed or unconfirmed transaction, and a duplicate signature. RPC failures return 503. Supported instructions: swap, claim winnings, redeem pair, deposit and withdraw liquidity.
 

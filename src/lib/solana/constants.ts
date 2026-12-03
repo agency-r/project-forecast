@@ -4,6 +4,12 @@ export const MUSDC_MINT = "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ";
 export const FAUCET_URL = "https://pm-amm-devnet.vercel.app/api/faucet";
 export const USDC_DECIMALS = 6;
 
+/**
+ * Finalized devnet proof market from docs/solana-evidence.md.
+ * Resolved YES (`winningSide = 1`). Test mUSDC, zero monetary value.
+ */
+export const PROOF_MARKET = "Ch9TEj2eXR254ZEqQpHse2nARAFwuq6iE9LPBiGTmLMH";
+
 export function solanaRpcUrl(): string {
   return process.env.SOLANA_RPC_URL || process.env.NEXT_PUBLIC_SOLANA_RPC_URL || DEVNET_RPC;
 }

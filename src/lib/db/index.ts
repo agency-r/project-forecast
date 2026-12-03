@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
+import { PROOF_MARKET } from "@/lib/solana/constants";
 import { pointsFor, brierLoss, utcWeekStart, utcDay, addUtcDays } from "@/lib/scoring";
 import type { Db, Dialect } from "./types";
 
@@ -176,7 +177,10 @@ export function openStore(): Promise<Db> {
       const db = url
         ? await createPostgres(url)
         : createSqliteFile(process.env.SQLITE_PATH || join(process.cwd(), "data/dev.sqlite"));
-      if (isDemoMode()) await seedDemoIfEmpty(db);
+      if (isDemoMode()) {
+        await seedDemoIfEmpty(db);
+        await linkVerifiedDevnetMarket(db);
+      }
       singleton = db;
       return db;
     })().finally(() => {
@@ -190,6 +194,15 @@ async function seedDemoIfEmpty(db: Db): Promise<void> {
   const row = await db.get<{ n: number }>("select count(*) as n from questions");
   if (Number(row?.n ?? 0) > 0) return;
   await seedDemo(db);
+}
+
+/** Attach the finalized proof market when a demo question has no market yet. Does not overwrite an editor's link. */
+export async function linkVerifiedDevnetMarket(db: Db, now = Date.now()): Promise<void> {
+  await db.run(
+    `update questions set market_pubkey = ?, updated_at = ?
+     where id = ? and (market_pubkey is null or market_pubkey = '')`,
+    [PROOF_MARKET, new Date(now).toISOString(), "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1"],
+  );
 }
 
 export async function seedDemo(db: Db, now = Date.now()): Promise<void> {
@@ -300,7 +313,8 @@ export async function seedDemo(db: Db, now = Date.now()): Promise<void> {
       id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
       title: "DEMO · SOL closes green",
       category: "Markets",
-      rule: "DEMO fixture. Resolves YES if the editor's SOL/USD UTC daily candle (Coinbase SOL-USD) closes strictly above its open. A missing print voids the question. Evidence is the candle URL. This call is free-play and is not a trade.",
+      rule: "DEMO fixture. Resolves YES if the editor's SOL/USD UTC daily candle (Coinbase SOL-USD) closes strictly above its open. A missing print voids the question. Evidence is the candle URL. This call is free-play and is not a trade. The linked devnet market is a resolved proof (YES), test mUSDC with zero monetary value, and it does not score this question.",
+      market: PROOF_MARKET,
     },
     {
       id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2",
@@ -329,6 +343,7 @@ export async function seedDemo(db: Db, now = Date.now()): Promise<void> {
       outcome: null,
       forecastCount: 3,
       now: stamp,
+      market: "market" in question ? question.market : null,
     });
     const percents = [40, 55, 70];
     for (let i = 0; i < users.length; i++) {
@@ -372,6 +387,7 @@ async function insertQuestion(
     outcome: "YES" | "NO" | null;
     forecastCount: number;
     now: string;
+    market?: string | null;
   },
 ) {
   const slug = input.title
@@ -383,7 +399,7 @@ async function insertQuestion(
     `insert into questions (
       id, slug, title, rule_text, category, status, drop_on, open_at, close_at,
       resolved_outcome, market_pubkey, paused, disputed, is_demo, forecast_count, created_at, updated_at
-    ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, null, ?, ?, ?, ?, ?, ?)`,
+    ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       input.id,
       slug,
@@ -395,6 +411,7 @@ async function insertQuestion(
       input.openAt,
       input.closeAt,
       input.outcome,
+      input.market ?? null,
       false,
       false,
       true,
