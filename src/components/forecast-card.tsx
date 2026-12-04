@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/client";
+import { StatusChip } from "./brand";
 import { Button } from "./ui/button";
 import { ConfirmDialog } from "./ui/dialog";
 import { ProbabilitySlider } from "./ui/slider";
@@ -37,9 +38,13 @@ export interface ForecastCardModel {
 
 export function ForecastCard({
   card,
+  index = 0,
+  total = 1,
   onLocked,
 }: {
   card: ForecastCardModel;
+  index?: number;
+  total?: number;
   onLocked?: () => void;
 }) {
   const { question } = card;
@@ -117,23 +122,55 @@ export function ForecastCard({
     };
   }, [mine, question.marketPubkey]);
 
-  const lean = percent > 50 ? "leans YES" : percent < 50 ? "leans NO" : "a toss-up";
+  const shown = mine?.percent ?? percent;
   const closed = question.status !== "OPEN" || question.paused;
+  const statusKind = closed ? "locked" : "open";
+
+  function leanYes() {
+    if (mine || closed) return;
+    setPercent((current) => (current < 50 ? 65 : current));
+  }
+  function leanNo() {
+    if (mine || closed) return;
+    setPercent((current) => (current > 50 ? 35 : current));
+  }
 
   return (
     <article className="rounded-[var(--radius-md)] border border-line bg-paper-raised p-5 shadow-[var(--shadow)]">
-      <div className="flex flex-wrap items-center gap-2 text-xs tracking-[0.16em] text-ink-soft uppercase">
-        <span>{question.category ?? "Desk"}</span>
-        {question.isDemo ? <span className="rounded-full bg-warning-soft px-2 py-1 text-warning">DEMO</span> : null}
-        {question.disputed ? <span className="rounded-full bg-danger-soft px-2 py-1 text-danger">Disputed</span> : null}
-        {question.paused ? <span className="rounded-full bg-line px-2 py-1">Paused</span> : null}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-mono text-xs tracking-[0.14em]">Q{index + 1} OF {total}</p>
+        <span className="inline-flex min-h-8 items-center rounded-full bg-[#EFEFE8] px-3 font-mono text-xs">
+          <Countdown closeAt={question.closeAt} />
+        </span>
       </div>
-      <h2 className="mt-3 font-display text-3xl leading-tight">{question.title}</h2>
-      <p className="mt-2 text-sm text-ink-soft">
-        <Countdown closeAt={question.closeAt} />
-        {question.status !== "OPEN" ? ` · ${question.status}` : ""}
-        {question.resolvedOutcome ? ` · ${question.resolvedOutcome}` : ""}
-      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <StatusChip kind={statusKind} />
+        {question.isDemo ? <span className="font-mono text-xs">DEMO</span> : null}
+        {question.disputed ? <span className="font-mono text-xs text-danger">Disputed</span> : null}
+        {question.paused ? <span className="font-mono text-xs">Paused</span> : null}
+        {question.resolvedOutcome ? <span className="font-mono text-xs">{question.resolvedOutcome}</span> : null}
+      </div>
+      <h2 className="mt-3 font-display text-3xl leading-tight md:text-4xl">{question.title}</h2>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={leanYes}
+          disabled={Boolean(mine) || closed}
+          className="flex min-h-[var(--touch)] flex-col items-start justify-center rounded-2xl bg-cobalt px-4 py-3 text-left text-white disabled:opacity-90"
+        >
+          <span className="font-mono text-xs">YES</span>
+          <span className="font-display text-3xl leading-none">{shown}%</span>
+        </button>
+        <button
+          type="button"
+          onClick={leanNo}
+          disabled={Boolean(mine) || closed}
+          className="flex min-h-[var(--touch)] flex-col items-start justify-center rounded-2xl bg-mist px-4 py-3 text-left text-ink disabled:opacity-90"
+        >
+          <span className="font-mono text-xs">NO</span>
+          <span className="font-display text-3xl leading-none">{100 - shown}%</span>
+        </button>
+      </div>
       <details className="mt-4">
         <summary className="min-h-[var(--touch)] cursor-pointer text-sm font-medium">Resolution rule</summary>
         <p className="pb-2 text-base leading-7 text-ink-soft">{question.ruleText}</p>
@@ -141,8 +178,7 @@ export function ForecastCard({
 
       {mine ? (
         <div className="mt-5 space-y-4">
-          <p className="font-display text-5xl leading-none">{mine.percent}%</p>
-          <p className="text-ink-soft">Your locked call. It cannot be edited.</p>
+          <p className="font-mono text-sm">Locked at {mine.percent}% YES. It cannot be edited. This forecast is not on-chain.</p>
           <DistributionChart distribution={distribution} yours={mine.percent} />
           <ReferenceLine
             text={reference}
@@ -174,18 +210,15 @@ export function ForecastCard({
             </p>
           ) : (
             <>
-              <div className="flex items-end justify-between gap-4">
-                <p className="font-display text-6xl leading-none">{percent}%</p>
-                <p className="pb-1 text-sm text-ink-soft">chance of YES · {lean}</p>
-              </div>
+              <p className="font-mono text-xs text-ink-soft">Set the exact chance of YES, 5 to 95. YES / NO only picks a direction.</p>
               <ProbabilitySlider value={percent} onChange={setPercent} />
-              <div className="flex justify-between text-xs text-ink-soft">
+              <div className="flex justify-between font-mono text-xs text-ink-soft">
                 <span>5% YES</span>
                 <span>95% YES</span>
               </div>
               {error ? <ErrorState message={error} /> : null}
               <div className="flex flex-col items-start gap-3">
-                <Button onClick={() => setOpen(true)}>Lock this call</Button>
+                <Button onClick={() => setOpen(true)}>Predict →</Button>
                 <Link href={`/questions/${question.id}`} className="inline-flex min-h-[var(--touch)] items-center text-sm underline">
                   Question detail and devnet position
                 </Link>
@@ -194,7 +227,7 @@ export function ForecastCard({
                 open={open}
                 onOpenChange={setOpen}
                 title={`Lock ${percent}% YES?`}
-                description="This call is immutable. After an editor resolves the question, points are 100 times one minus the squared error. A free-play call is not a trade and is not written to Solana."
+                description="This call is immutable. Points are the Brier score after an editor resolves it. A free forecast is not a trade and is not written to Solana."
                 confirmLabel="Lock it"
                 onConfirm={() => void lock()}
                 busy={busy}
@@ -259,7 +292,7 @@ function ReferenceLine({
 }) {
   return (
     <div className="rounded-[var(--radius-md)] bg-paper px-4 py-3 text-sm">
-      <p className="tracking-[0.14em] text-ink-soft uppercase">pm-AMM devnet reference</p>
+      <p className="font-mono text-xs tracking-[0.14em] uppercase">pm-AMM devnet reference</p>
       {text ? <p className="mt-1 text-base">{text}</p> : null}
       {error ? <p className="mt-1 text-ink-soft">{error}</p> : null}
       {!loaded ? (

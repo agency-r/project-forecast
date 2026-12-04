@@ -1,8 +1,8 @@
-# Project Forecast — Daily Questions Bank
+# FORECAST — Daily Questions Bank
 
 **Status:** DRAFT — pending owner approval. Do not publish, schedule, or pin any question in this file until the owner has approved it in writing.
 
-**Temporary product identifier:** Project Forecast (replaceable before launch). Do not use any prior or discarded brand names.
+**Temporary product identifier:** FORECAST (replaceable before launch). Do not use any prior or discarded brand names.
 
 **Hackathon window:** First public drops are planned for Day 1 Friday 4 December 2026, Day 2 Saturday 5 December 2026, and Day 3 Sunday 6 December 2026. Official submission close is Tuesday 8 December 2026 at 16:00 ET / 15:00 CT. Target submission is at least three hours early.
 

@@ -35,9 +35,9 @@ export function SignInView() {
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="font-display text-5xl">Sign in</h1>
+      <h1 className="font-display text-5xl italic">Sign in</h1>
       <p className="mt-3 text-lg leading-8 text-ink-soft">
-        A handle is enough. No wallet is required to play. Email is optional and never appears on a public receipt.
+        A handle is enough. No wallet is required. Email is optional and never appears on a public receipt. Free play is not a wager.
       </p>
       <form
         className="mt-6 space-y-4"

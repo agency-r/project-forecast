@@ -1,6 +1,6 @@
-# Project Forecast
+# FORECAST
 
-A mobile-first daily prediction game. Three binary questions, a probability from 5% to 95%, and a Brier score on a 100-point scale. Free play is an account with a handle. It is not a wager and it is not written to Solana.
+A daily bet on what's next. A mobile-first daily prediction game. Three binary questions, a probability from 5% to 95%, and a Brier score on a 100-point scale. Free play is an account with a handle. It is not a wager and it is not written to Solana.
 
 An optional panel on each question trades the [pm-AMM](https://predict-pm-amm.dev/hackathon.md) on Solana devnet with test mUSDC. That position is separate from Forecast points and has no monetary value.
 

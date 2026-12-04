@@ -29,24 +29,25 @@ export function Today() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <p className="text-sm tracking-[0.18em] text-ink-soft uppercase">{today ? `${today} UTC` : "Today"}</p>
-      <h1 className="mt-2 font-display text-5xl leading-[0.95] md:text-6xl">Three questions before midnight.</h1>
+      <p className="inline-block bg-highlight px-2 py-1 font-display text-sm italic leading-tight">A daily bet on what&apos;s next.</p>
+      <p className="mt-3 font-mono text-xs tracking-[0.14em]">{today ? `${today} UTC` : "TODAY"}</p>
+      <h1 className="mt-2 font-display text-5xl italic leading-[0.95] md:text-6xl">Three calls. Then the room.</h1>
       <p className="mt-4 text-lg leading-8 text-ink-soft">
-        Call each one as a chance of YES, from 5% to 95%. Lock it, then see the room. Points are the Brier score on a 100-point scale. Nothing on this page is a wager.
+        Set a chance of YES from 5% to 95% and lock it. Points are the Brier score. Free play is not a wager and is not on-chain.
       </p>
       {demo ? (
-        <p className="mt-4 rounded-[var(--radius-md)] bg-warning-soft px-4 py-3 text-sm text-warning">
-          DEMO fixtures are on the desk so you can play without a database. They are labeled DEMO and left out of production analytics.
+        <p className="mt-4 rounded-[var(--radius-md)] bg-highlight px-4 py-3 font-mono text-xs">
+          DEMO fixtures. Labeled, and left out of production analytics.
         </p>
       ) : null}
       <div className="mt-8 space-y-5">
         {error ? <ErrorState message={error} onRetry={load} /> : null}
-        {!cards && !error ? <LoadingBlock label="Setting the type for today…" /> : null}
+        {!cards && !error ? <LoadingBlock label="Loading the drop…" /> : null}
         {cards && cards.length === 0 ? (
-          <EmptyState title="The desk is clear." body="No open questions for this UTC day. An editor publishes the next drop from the admin console." />
+          <EmptyState title="Nothing on the drop." body="No open questions for this UTC day. An editor publishes the next three." />
         ) : null}
-        {cards?.map((card) => (
-          <ForecastCard key={card.question.id} card={card} />
+        {cards?.map((card, index) => (
+          <ForecastCard key={card.question.id} card={card} index={index} total={cards.length} />
         ))}
       </div>
     </div>

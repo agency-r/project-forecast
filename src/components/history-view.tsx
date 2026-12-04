@@ -36,8 +36,8 @@ export function HistoryView() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="font-display text-5xl">Your calls</h1>
-      <p className="mt-3 text-lg leading-8 text-ink-soft">Resolved and still pending. A receipt stays private until you say otherwise.</p>
+      <h1 className="font-display text-5xl italic">Archive</h1>
+      <p className="mt-3 text-lg leading-8 text-ink-soft">Resolved and still pending. A receipt stays private until you say otherwise. A free call is not on-chain.</p>
       {error ? <div className="mt-4"><ErrorState message={error} /></div> : null}
       {!calls && !error ? <div className="mt-6"><LoadingBlock label="Pulling your calls…" /></div> : null}
       {calls && calls.length === 0 ? (

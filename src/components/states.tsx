@@ -1,3 +1,5 @@
+import { Burst, WireGlobe } from "./brand";
+
 export function LoadingBlock({ label }: { label: string }) {
   return (
     <div className="space-y-3" role="status" aria-live="polite">
@@ -11,7 +13,11 @@ export function LoadingBlock({ label }: { label: string }) {
 export function EmptyState({ title, body }: { title: string; body: string }) {
   return (
     <div className="rounded-[var(--radius-md)] border border-dashed border-line bg-paper-raised px-5 py-8">
-      <h2 className="font-display text-2xl">{title}</h2>
+      <div className="mb-3 flex gap-3 text-cobalt">
+        <Burst />
+        <WireGlobe />
+      </div>
+      <h2 className="font-display text-2xl italic">{title}</h2>
       <p className="mt-2 text-base leading-7 text-ink-soft">{body}</p>
     </div>
   );

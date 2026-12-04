@@ -365,7 +365,7 @@ export async function seedDemo(db: Db, now = Date.now()): Promise<void> {
       id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb3",
       title: "DEMO · Repo stays public",
       category: "Desk",
-      rule: "DEMO fixture. Resolves YES if this Project Forecast repository's default branch is publicly readable at close. A 404 or takedown is NO. Evidence is the repository URL.",
+      rule: "DEMO fixture. Resolves YES if this FORECAST repository's default branch is publicly readable at close. A 404 or takedown is NO. Evidence is the repository URL.",
     },
   ];
 

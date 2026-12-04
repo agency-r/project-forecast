@@ -24,9 +24,9 @@ export function ProbabilitySlider({
       aria-valuetext={`${value} percent chance of YES`}
     >
       <Slider.Track className="relative h-2 grow rounded-full bg-line">
-        <Slider.Range className="absolute h-full rounded-full bg-accent" />
+        <Slider.Range className="absolute h-full rounded-full bg-cobalt" />
       </Slider.Track>
-      <Slider.Thumb className="block size-11 rounded-full border-2 border-accent bg-paper-raised shadow-[var(--shadow)]" />
+      <Slider.Thumb className="block size-11 rounded-full border-2 border-cobalt bg-bone shadow-[var(--shadow)]" />
     </Slider.Root>
   );
 }

@@ -49,7 +49,7 @@ export function RanksView() {
   return (
     <div className="mx-auto max-w-3xl">
       <p className="text-sm tracking-[0.18em] text-ink-soft uppercase">Week of {data.weekStart}</p>
-      <h1 className="mt-2 font-display text-5xl">Weekly ranks</h1>
+      <h1 className="mt-2 font-display text-5xl italic">Ranks</h1>
       <p className="mt-3 max-w-xl text-lg leading-8 text-ink-soft">
         Rank is the sum of points on the shared questions. You need 3 resolved calls. Ties share a rank. Participation and mean Brier loss sit beside the score, not inside it. Voids add neither points nor a question to the count.
       </p>

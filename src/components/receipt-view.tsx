@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/client";
+import { Mark, Wordmark } from "./brand";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { ErrorState, LoadingBlock } from "./states";
@@ -60,11 +61,26 @@ export function ReceiptView({ id }: { id: string }) {
   const url = typeof window === "undefined" ? receipt.canonicalPath : `${window.location.origin}${receipt.canonicalPath}`;
 
   return (
-    <article className="mx-auto max-w-xl">
-      <p className="text-sm tracking-[0.18em] text-ink-soft uppercase">Receipt · {receipt.visibility}</p>
-      <h1 className="mt-2 font-display text-5xl leading-tight">{receipt.question.title}</h1>
-      <p className="mt-4 font-display text-6xl">{receipt.call.percent}%</p>
-      <p className="text-ink-soft">chance of YES · locked {receipt.submittedAt.slice(0, 16).replace("T", " ")} UTC</p>
+    <article className="mx-auto max-w-xl overflow-hidden rounded-[var(--radius-md)] border border-line bg-paper-raised">
+      <div className="flex items-center gap-3 bg-cobalt px-5 py-4 text-white">
+        <Mark variant="white" className="h-10 w-10" />
+        <Wordmark className="text-2xl" />
+      </div>
+      <div className="p-5">
+      <p className="inline-block bg-highlight px-2 py-1 font-display text-sm italic">A daily bet on what&apos;s next.</p>
+      <p className="mt-3 font-mono text-xs">Receipt · {receipt.visibility}</p>
+      <h1 className="mt-2 font-display text-4xl leading-tight">{receipt.question.title}</h1>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="rounded-2xl bg-cobalt px-4 py-3 text-white">
+          <p className="font-mono text-xs">YES</p>
+          <p className="font-display text-3xl">{receipt.call.percent}%</p>
+        </div>
+        <div className="rounded-2xl bg-mist px-4 py-3 text-ink">
+          <p className="font-mono text-xs">NO</p>
+          <p className="font-display text-3xl">{100 - receipt.call.percent}%</p>
+        </div>
+      </div>
+      <p className="mt-3 font-mono text-xs text-ink-soft">Locked {receipt.submittedAt.slice(0, 16).replace("T", " ")} UTC</p>
       <p className="mt-4 leading-7 text-ink-soft">{receipt.question.ruleText}</p>
       <p className="mt-4 text-lg">
         {receipt.outcome ? `Outcome ${receipt.outcome}` : "Pending resolution"}
@@ -125,6 +141,7 @@ export function ReceiptView({ id }: { id: string }) {
         </form>
       ) : null}
       {error ? <div className="mt-4"><ErrorState message={error} /></div> : null}
+      </div>
     </article>
   );
 }

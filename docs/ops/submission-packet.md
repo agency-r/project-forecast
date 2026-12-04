@@ -1,8 +1,8 @@
-# Project Forecast — Hackathon Submission Packet
+# FORECAST — Hackathon Submission Packet
 
 **Status:** Ready-to-fill draft. Do not submit until the owner approves the final copy, every live URL works, and every metric cell is a verified actual (or an explicit "not yet measured"). Never fabricate traction.
 
-**Temporary product identifier:** Project Forecast (replaceable visual system; brand TBD). Do not use any prior or discarded brand names in the submission form.
+**Temporary product identifier:** FORECAST (replaceable visual system; brand TBD). Do not use any prior or discarded brand names in the submission form.
 
 **Official submission form:** https://hackathons.solana.com/hackathons/perps-and-prediction-markets
 
@@ -23,7 +23,7 @@ Captured from the official hackathon page and the Spark pm-AMM kit. Re-check the
 | Teammates | Invite from the submit form | [TEAMMATE_HANDLES] |
 | Edits | Allowed until submissions close | Submit early, then only patch factual updates |
 | Existing vs new project | Judges score work built during the hackathon | This is a **new project** started for this hackathon |
-| Eligibility | Individuals or teams, one submission per team | One Project Forecast submission |
+| Eligibility | Individuals or teams, one submission per team | One FORECAST submission |
 | Main track judging | Real user and problem; working end-to-end demo; why Solana; quality of execution; "could this be a real product people will actually use?" | See Main Track copy below |
 | Main track prizes | $50,000 pool awarded by the Solana Foundation (1st $9,900 … 6th $7,100) | Do not discuss prize splits in the public copy |
 | Spark `$PREDICT` pm-AMM bounty | pm-AMM must be a **core** part of the product, not a mock; working code; public repo; short demo | See bounty pitch below |
@@ -62,7 +62,7 @@ Paste into the official form. Keep the "What was built during the hackathon" sec
 
 ## Project name
 
-Project Forecast *(temporary identifier; update if a final name is approved before submit)*
+FORECAST *(temporary identifier; update if a final name is approved before submit)*
 
 ## One-line summary
 
@@ -74,7 +74,7 @@ People already make predictions all day in group chats. "BTC finishes green." "U
 
 ## Solution
 
-Project Forecast is a daily ritual first, and a market second.
+FORECAST is a daily ritual first, and a market second.
 
 Every day we publish three objective, short-duration, binary questions (crypto / Solana, macro / tech, culture / sports), each with a public source, exact UTC close and resolution times, and an explicit void condition. Players set a YES probability on a 5–95% slider, review the close time, and lock an immutable forecast. Only after that commit do we reveal the community average and a live pm-AMM reference probability. Scoring uses a Brier rule, `Points = 100 × [1 − (p − y)²]`, so being well-calibrated beats being overconfident. Weekly standings use shared questions, require a minimum of three resolved calls, and exclude voids.
 
@@ -134,7 +134,7 @@ This project was started for this hackathon. At copy-freeze, keep only the lines
 
 # Part 2 — Spark `$PREDICT` pm-AMM bounty pitch
 
-Eligibility reminder: the pm-AMM is a **core** part of how Project Forecast works, not a side widget and not a mock. The free social game is the distribution surface; the tradable probability, the one-tap Devnet trade, and the settle/claim cycle run on the official pm-AMM program.
+Eligibility reminder: the pm-AMM is a **core** part of how FORECAST works, not a side widget and not a mock. The free social game is the distribution surface; the tradable probability, the one-tap Devnet trade, and the settle/claim cycle run on the official pm-AMM program.
 
 If awarded, we understand the prize is a $1,000 investment (not a grant), plus support from the Spark team to raise up to $25,000 on Backable.
 
@@ -175,7 +175,7 @@ All value here is **Devnet test money with zero monetary value**. Do not convert
 
 Narrative sentence for the form (rewrite with actuals, or omit the numbers if still TBD):
 
-> As of [FREEZE_TIME_CT] America/Chicago, Project Forecast has [N] registered players and [N] free off-chain forecasts, plus [N] distinct verified Devnet wallets, [N] confirmed pm-AMM transactions, [N] mUSDC of test-notional volume, and [N] mUSDC of test fees. Free-game counts and Devnet counts are kept in separate ledgers. All chain activity is Solana Devnet; test assets have zero monetary value.
+> As of [FREEZE_TIME_CT] America/Chicago, FORECAST has [N] registered players and [N] free off-chain forecasts, plus [N] distinct verified Devnet wallets, [N] confirmed pm-AMM transactions, [N] mUSDC of test-notional volume, and [N] mUSDC of test fees. Free-game counts and Devnet counts are kept in separate ledgers. All chain activity is Solana Devnet; test assets have zero monetary value.
 
 ## 2. Why the pm-AMM
 
@@ -197,13 +197,13 @@ The design, as laid out in [Paradigm's pm-AMM note](https://www.paradigm.xyz/wri
 
 as described in the Paradigm note. Depth is largest when time-to-expiry is largest, and it falls as `t → T`. That is not a bug. It is how the curve resists the spike in LVR that would otherwise appear as the event becomes obvious. Expected LP loss is **bounded** (the note's stylized result is that LPs should expect to lose on the order of half of the initial liquidity value to arbitrage over the life of the market, with residual value returned as liquidity is withdrawn) rather than being an open-ended adverse-selection bill. Pricing remains continuous on `(0, 1)` for the whole life of the question, which is what we need to (a) show a live reference probability on each daily card and (b) let a burner wallet complete a one-tap swap without waiting for a bid.
 
-**Why this is the right engine for Project Forecast.** Our P0 markets are binary, objective, and short. A new pool is born every day and dies the same evening. The dynamic, LVR-aware curve is built for that shape. The official Solana program already implements create, swap (six directions, fee-aware quotes via the kit helpers), resolve, and `claimWinnings` (one mUSDC of test collateral per winning token). We did not reimplement the curve, and we did not fake it in the client. We integrated the SDK, quote through `pm-amm-helpers` so we do not over-promise against stale reserves, and treat the on-chain price as the market reference in the product.
+**Why this is the right engine for FORECAST.** Our P0 markets are binary, objective, and short. A new pool is born every day and dies the same evening. The dynamic, LVR-aware curve is built for that shape. The official Solana program already implements create, swap (six directions, fee-aware quotes via the kit helpers), resolve, and `claimWinnings` (one mUSDC of test collateral per winning token). We did not reimplement the curve, and we did not fake it in the client. We integrated the SDK, quote through `pm-amm-helpers` so we do not over-promise against stale reserves, and treat the on-chain price as the market reference in the product.
 
 ## 3. Narrative
 
 Prediction markets do not usually fail because no one has an opinion. They fail because the first visit is lonely, the second visit is optional, and the third visit never happens.
 
-Project Forecast starts from a habit that already exists: people forecasting in chats. We give that habit a daily appointment (three questions, one shared drop), a score that rewards calibration instead of bankroll, a private league that a community admin can actually run, and a receipt worth posting. Distribution is social and opt-in, not "connect a wallet and stare at an empty book."
+FORECAST starts from a habit that already exists: people forecasting in chats. We give that habit a daily appointment (three questions, one shared drop), a score that rewards calibration instead of bankroll, a private league that a community admin can actually run, and a receipt worth posting. Distribution is social and opt-in, not "connect a wallet and stare at an empty book."
 
 The market is the honesty layer, not the front door. After you lock a free forecast, you see a live pm-AMM probability. If you want to put test size behind the same view, you can — in one tap, on Devnet, with assets that are clearly worthless in fiat terms. That optional step is how a social ritual becomes a real prediction-market loop without forcing every player through custody, gas anxiety, or mainnet risk during a hackathon.
 
@@ -254,7 +254,7 @@ The stand-alone test is simple: would a Squad owner run another week if the hack
 
 - [ ] Official page re-read on submit day; deadline still 8 December 2026, 4:00 PM ET
 - [ ] Packet submitted by 1:00 PM ET / 12:00 PM CT on 8 December at the latest
-- [ ] Project name confirmed (Project Forecast or an approved replacement)
+- [ ] Project name confirmed (FORECAST or an approved replacement)
 - [ ] No prior/discarded brand names anywhere in the form, repo, or video
 - [ ] `[LIVE_URL]`, `[REPO_URL]`, `[DEMO_VIDEO_URL]`, `[EXPLORER_EVIDENCE_URL]` all load
 - [ ] Every traction cell is a live actual or an explicit "not yet measured" / `0`

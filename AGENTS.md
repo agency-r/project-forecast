@@ -1,8 +1,8 @@
-# Project Forecast
+# FORECAST
 
 Mobile-first daily probability game. Free play is off-chain. Optional Solana devnet pm-AMM trades are a separate surface and never change Forecast points.
 
-- Product name is Project Forecast. Do not introduce other product names.
+- Product name is FORECAST. Do not introduce other product names.
 - Visual tokens live in `src/theme/tokens.ts`. Keep touch targets at least 44px.
 - Persistence: Postgres when `DATABASE_URL` is set, otherwise SQLite. See `docs/decisions.md`.
 - Scoring: `Points = 100 * (1 - (p - y)^2)` with integer percent 5–95. Voids score nothing.

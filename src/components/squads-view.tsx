@@ -56,7 +56,7 @@ export function SquadsView() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="font-display text-5xl">Squads</h1>
+      <h1 className="font-display text-5xl italic">Squads</h1>
       <p className="mt-3 text-lg leading-8 text-ink-soft">
         Invite-only desks. A link expires, and it can be revoked. Membership is unique. Weekly squad points are the sum of member points on the shared questions.
       </p>

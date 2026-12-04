@@ -1,4 +1,4 @@
-# Project Forecast — Solana Devnet Evidence
+# FORECAST — Solana Devnet Evidence
 
 **Solana Devnet test assets (mUSDC); zero monetary value.**
 

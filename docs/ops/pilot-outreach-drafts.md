@@ -1,10 +1,10 @@
-# Project Forecast — Pilot Outreach Drafts
+# FORECAST — Pilot Outreach Drafts
 
 **Status:** DRAFTS FOR OWNER APPROVAL ONLY.
 
 Do **not** send, post, schedule, or DM any of these materials until the owner has approved the exact text, the recipient or channel, and the send time. External outreach is an ask-first action. These drafts exist so the owner can review, edit, and authorize a send.
 
-**Temporary product identifier:** Project Forecast (replaceable). Do not use any prior or discarded brand names in these drafts or in any approved send.
+**Temporary product identifier:** FORECAST (replaceable). Do not use any prior or discarded brand names in these drafts or in any approved send.
 
 **Live URL / invite link:** replace `[LIVE_URL]` and `[SQUAD_INVITE_URL]` only after an approved public deployment exists. Do not invent a URL.
 
@@ -38,7 +38,7 @@ These rules apply to every draft in this file and to any edited version that is 
 ### Telegram / Discord DM (recommended length)
 
 ```
-Hi [ADMIN_NAME] — I'm [YOUR_NAME], working on Project Forecast, a small daily forecasting game we're piloting this week.
+Hi [ADMIN_NAME] — I'm [YOUR_NAME], working on FORECAST, a small daily forecasting game we're piloting this week.
 
 People in crypto chats already make calls all day ("SOL finishes green," "this game goes final"). Those messages disappear, and there's no record of who was actually calibrated. We're testing a lightweight version of that ritual: three objective questions per day, a 5–95% probability slider, and a private Squad leaderboard for one community.
 
@@ -59,7 +59,7 @@ Happy to answer questions, or to drop a short explainer you can edit before post
 ### Optional follow-up blurb the admin can paste (if they ask for one)
 
 ```
-We're trying a free, private Squad on Project Forecast this week — three daily questions, a probability slider, and a community leaderboard. No wallet needed. Optional Solana Devnet trading is clearly labeled, uses test assets with zero monetary value, and is not required. Invite is opt-in: [SQUAD_INVITE_URL]
+We're trying a free, private Squad on FORECAST this week — three daily questions, a probability slider, and a community leaderboard. No wallet needed. Optional Solana Devnet trading is clearly labeled, uses test assets with zero monetary value, and is not required. Invite is opt-in: [SQUAD_INVITE_URL]
 ```
 
 ### What this draft deliberately does not say
@@ -98,7 +98,7 @@ People already make predictions in group chats. "BTC finishes green." "Utah wins
 
 By tomorrow those calls have scrolled away. No record. No score. No reason to come back.
 
-We're piloting Project Forecast: a daily game for calling what happens next.
+We're piloting FORECAST: a daily game for calling what happens next.
 ```
 
 **Tweet 2/6**
@@ -148,7 +148,7 @@ Feedback is welcome. This is an early pilot, not a finished market and not a fin
 ### Alt shorter single post (if a thread is not approved)
 
 ```
-Piloting Project Forecast: three daily questions, a 5–95% probability slider, calibrated Brier scoring, private Squads, and shareable receipts. No wallet required.
+Piloting FORECAST: three daily questions, a 5–95% probability slider, calibrated Brier scoring, private Squads, and shareable receipts. No wallet required.
 
 Optional one-tap Solana Devnet trading on the $PREDICT pm-AMM uses test assets with zero monetary value and is separate from the free off-chain forecasts.
 
@@ -178,7 +178,7 @@ Optional one-tap Solana Devnet trading on the $PREDICT pm-AMM uses test assets w
 ### In-app copy
 
 ```
-You made your first Project Forecast calls. Two optional questions, if you have a minute:
+You made your first FORECAST calls. Two optional questions, if you have a minute:
 
 1. What almost stopped you from finishing today's three questions?
 2. Will you come back for tomorrow's drop? If not, what would need to change?

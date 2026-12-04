@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HistoryView } from "@/components/history-view";
 
-export const metadata: Metadata = { title: "History" };
+export const metadata: Metadata = { title: "Archive" };
 
 export default function Page() {
   return <HistoryView />;

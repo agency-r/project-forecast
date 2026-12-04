@@ -1,8 +1,8 @@
-# Project Forecast — 90-Second Proof-Driven Demo Script
+# FORECAST — 90-Second Proof-Driven Demo Script
 
 **Status:** Owner-review draft. Record only after the live loop works end-to-end on Solana Devnet and the owner has approved the talking points, on-screen URLs, and metrics.
 
-**Temporary product identifier:** Project Forecast. Do not use any prior or discarded brand names on-screen, in narration, or in titles.
+**Temporary product identifier:** FORECAST. Do not use any prior or discarded brand names on-screen, in narration, or in titles.
 
 **Source structure:** Handoff deck Slide 25 — a 90-second proof-driven demo.
 
@@ -51,10 +51,10 @@ Times are elapsed from the start of the take. Cut on action. Do not show a seed 
 
 **0:08–0:16 — Shot 2. Today's 3-question drop**
 
-- **Picture:** Today screen of Project Forecast, mobile width first (375px), then a slight push in. Show all three question cards, close countdown, and Daily progress. No wallet connect modal.
+- **Picture:** Today screen of FORECAST, mobile width first (375px), then a slight push in. Show all three question cards, close countdown, and Daily progress. No wallet connect modal.
 - **On-screen text:** `Three shared questions. Every day.`
 - **Narration:**
-  > This is Project Forecast. Three shared questions, every day — crypto, macro, and sports. No wallet required to play.
+  > This is FORECAST. Three shared questions, every day — crypto, macro, and sports. No wallet required to play.
 
 **0:16–0:28 — Shot 3. Slider, lock, post-commit reveal**
 
@@ -138,7 +138,7 @@ Times are elapsed from the start of the take. Cut on action. Do not show a seed 
 
 > Group chats are full of predictions. "Bitcoin finishes green." "Utah wins tonight." By tomorrow, those calls have scrolled away — no record, no score, no reason to come back.
 >
-> This is Project Forecast. Three shared questions, every day — crypto, macro, and sports. No wallet required to play.
+> This is FORECAST. Three shared questions, every day — crypto, macro, and sports. No wallet required to play.
 >
 > I set my YES probability on a five-to-ninety-five percent slider, review the close time, and lock it. The call is immutable. Only after I commit do we reveal the community average and the live pm-AMM reference price.
 >
