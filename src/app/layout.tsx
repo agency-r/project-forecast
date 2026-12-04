@@ -1,21 +1,37 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { Shell } from "@/components/shell";
 import { tokensToCss } from "@/theme/tokens";
 import "./globals.css";
 
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display" });
-const sans = Outfit({ subsets: ["latin"], variable: "--font-sans" });
+const display = Archivo({
+  subsets: ["latin"],
+  weight: ["500", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+});
+
+const sans = Archivo({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-sans",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
-  title: { default: "Project Forecast", template: "%s · Project Forecast" },
-  description:
-    "Three questions a day. Call each as a probability. Points are the Brier score. Free play does not require a wallet.",
+  title: { default: "FORECAST", template: "%s · FORECAST" },
+  description: "A daily bet on what's next. Three questions. A probability. Free play is not a wager and is not on-chain.",
+  applicationName: "FORECAST",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} h-full antialiased`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} h-full antialiased`}>
       <body className="min-h-full">
         <style dangerouslySetInnerHTML={{ __html: tokensToCss() }} />
         <Shell>{children}</Shell>

@@ -3,19 +3,23 @@
 @theme inline {
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
+  --color-bone: var(--bone);
   --color-paper: var(--paper);
   --color-paper-raised: var(--paper-raised);
   --color-line: var(--line);
+  --color-cobalt: var(--cobalt);
+  --color-sky: var(--sky);
+  --color-mist: var(--mist);
+  --color-highlight: var(--highlight);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);
-  --color-warning: var(--warning);
-  --color-warning-soft: var(--warning-soft);
-  --font-sans: var(--font-sans), "Outfit", sans-serif;
-  --font-display: var(--font-display), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-sans), Archivo, Helvetica, Arial, sans-serif;
+  --font-display: var(--font-display), Archivo, "Arial Narrow", sans-serif;
+  --font-mono: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
 }
 
 * { box-sizing: border-box; }
@@ -26,26 +30,51 @@ body {
   margin: 0;
   min-height: 100%;
   background:
-    radial-gradient(900px 420px at 0% -10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
-    var(--paper);
+    radial-gradient(720px 280px at 100% -10%, color-mix(in srgb, var(--cobalt) 18%, transparent), transparent 60%),
+    var(--bone);
   color: var(--ink);
-  font-family: var(--font-sans), "Outfit", sans-serif;
+  font-family: var(--font-sans), Archivo, Helvetica, Arial, sans-serif;
 }
 
-h1, h2, h3, .font-display { font-family: var(--font-display), Georgia, serif; }
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), Archivo, "Arial Narrow", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.font-mono, .mono {
+  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.wordmark {
+  font-family: var(--font-display), Archivo, "Arial Narrow", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.signature-gradient {
+  background: linear-gradient(90deg, var(--cobalt) 0%, var(--bone) 100%);
+}
+
+.halftone {
+  background-image: radial-gradient(circle, var(--ink) 0.7px, transparent 0.8px);
+  background-size: 6px 6px;
+}
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--cobalt);
   outline-offset: 3px;
 }
 
 .skip {
   position: absolute;
   left: 12px;
-  top: -40px;
+  top: -48px;
   z-index: 50;
   background: var(--ink);
-  color: var(--paper);
+  color: var(--bone);
   padding: 10px 14px;
   border-radius: 999px;
 }
@@ -60,4 +89,4 @@ h1, h2, h3, .font-display { font-family: var(--font-display), Georgia, serif; }
   }
 }
 
-::selection { background: color-mix(in srgb, var(--accent) 25%, white); }
+::selection { background: color-mix(in srgb, var(--highlight) 70%, white); }

@@ -2,7 +2,13 @@
 
 ## Name
 
-The product is Project Forecast. Free-play copy must not imply a wager or an on-chain forecast.
+The product name is FORECAST. The wordmark includes a ™. The tagline is “A daily bet on what’s next.” “Bet” is brand voice only. Free-play copy must not ask anyone to wager money, and a free forecast is never described as on-chain. Devnet trades stay labeled as test assets with zero monetary value.
+
+## Type
+
+Helvetica Now Display is the brand display face and is licensed. It is not in the repo. The shipped stand-in is Archivo (weights 500–800, italic) loaded with `next/font/google` into `--font-display` and `--font-sans`. Swap the font in `src/theme/tokens.ts` and `src/app/layout.tsx` if a licensed file is added later. Labels, metadata, timestamps, and section numbers use IBM Plex Mono (`--font-mono`), which is free.
+
+The highlight yellow is `#F4DA01`, the most common pixel sampled from the brand-board tagline banner (4 Dec 2026). White text on Sky (`#5B83EB`, contrast 3.56) and Mist (`#8EAAF0`, contrast 2.29) fails WCAG AA for body text, so those surfaces use near-black ink. White on Cobalt (`#2A5CE6`, contrast 5.57) and ink on the yellow pill (contrast 13.4) pass AA.
 
 ## Persistence
 
