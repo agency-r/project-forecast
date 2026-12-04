@@ -56,6 +56,12 @@ export function ForecastCard({
   const [mine, setMine] = useState(card.yourForecast);
   const [reference, setReference] = useState<string | null>(null);
   const [referenceError, setReferenceError] = useState<string | null>(null);
+  const [now, setNow] = useState<number | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setNow(Date.now()), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   async function loadReference() {
     if (!question.marketPubkey) {
@@ -123,7 +129,8 @@ export function ForecastCard({
   }, [mine, question.marketPubkey]);
 
   const shown = mine?.percent ?? percent;
-  const closed = question.status !== "OPEN" || question.paused;
+  const pastClose = now !== null && Date.parse(question.closeAt) <= now;
+  const closed = question.status !== "OPEN" || question.paused || pastClose;
   const statusKind = closed ? "locked" : "open";
 
   function leanYes() {
