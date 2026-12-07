@@ -50,11 +50,11 @@ export function Header() {
 
   return (
     <header className="border-b border-line bg-bone">
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-4 md:px-6">
+      <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-2 md:px-6">
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="inline-flex min-h-[var(--touch)] items-center gap-2">
             <Mark className="h-10 w-10" />
-            <Wordmark className="text-3xl" />
+            <Wordmark className="text-4xl" />
           </Link>
           <div className="flex items-center gap-1">
             {user?.role === "admin" ? (

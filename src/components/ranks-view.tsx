@@ -51,13 +51,11 @@ export function RanksView() {
     <div className="mx-auto max-w-3xl">
       <CloudSky className="arrive rounded-[var(--radius-md)]">
         <div className="flex items-end justify-between px-4 py-4">
-          <div>
-            <p className="font-mono text-xs">Week of {data.weekStart}</p>
-            <h1 className="font-display text-5xl italic leading-none">Ranks</h1>
-          </div>
+          <h1 className="font-display text-5xl italic leading-none">Ranks</h1>
           <ExtrudedMark className="h-16 w-14" />
         </div>
       </CloudSky>
+      <p className="mt-2 font-mono text-xs">Week of {data.weekStart}</p>
       <p className="mt-3 max-w-xl text-lg leading-8 text-ink-soft">
         Rank is the sum of points on the shared questions. You need 3 resolved calls. Ties share a rank. Participation and mean Brier loss sit beside the score, not inside it. Voids add neither points nor a question to the count.
       </p>
