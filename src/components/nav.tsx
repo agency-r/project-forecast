@@ -49,7 +49,7 @@ export function Header() {
   }, [pathname]);
 
   return (
-    <header className="border-b border-line bg-bone">
+    <header className="sticky top-0 z-30 border-b border-line bg-bone">
       <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-2 md:px-6">
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="inline-flex min-h-[var(--touch)] items-center gap-2">
