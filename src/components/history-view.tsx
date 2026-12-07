@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/client";
+import { CloudSky, PixelArrow } from "./brand";
 import { EmptyState, ErrorState, LoadingBlock } from "./states";
 
 interface Call {
@@ -36,7 +37,12 @@ export function HistoryView() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="font-display text-5xl italic">Archive</h1>
+      <CloudSky className="arrive rounded-[var(--radius-md)]">
+        <div className="flex items-end justify-between px-4 py-4">
+          <h1 className="font-display text-5xl italic leading-none">Archive</h1>
+          <PixelArrow className="h-10 w-10" />
+        </div>
+      </CloudSky>
       <p className="mt-3 text-lg leading-8 text-ink-soft">Resolved and still pending. A receipt stays private until you say otherwise. A free call is not on-chain.</p>
       {error ? <div className="mt-4"><ErrorState message={error} /></div> : null}
       {!calls && !error ? <div className="mt-6"><LoadingBlock label="Pulling your calls…" /></div> : null}

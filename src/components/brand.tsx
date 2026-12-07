@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { tokens } from "@/theme/tokens";
 
 /** Bold italic F monogram. Variants match the brand board. */
@@ -42,6 +43,42 @@ export function Mark({
         F
       </text>
     </svg>
+  );
+}
+
+export function ExtrudedMark({ className = "h-24 w-20" }: { className?: string }) {
+  return (
+    <div className={`relative ${className}`} aria-hidden>
+      <span className="wordmark absolute top-2 left-2 text-7xl text-sky">F</span>
+      <span className="wordmark absolute top-1 left-1 text-7xl text-white/80">F</span>
+      <span className="wordmark absolute top-0 left-0 text-7xl text-bone" style={{ WebkitTextStroke: "2px #111" }}>
+        F
+      </span>
+    </div>
+  );
+}
+
+export function CloudSky({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={`relative overflow-hidden bg-cobalt text-bone ${className}`}>
+      <div className="halftone pointer-events-none absolute inset-0 opacity-30" aria-hidden />
+      <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 360 140" preserveAspectRatio="xMidYMid slice" aria-hidden>
+        <ellipse cx="70" cy="36" rx="54" ry="18" fill="#FFFFF6" opacity="0.9" />
+        <ellipse cx="108" cy="40" rx="36" ry="16" fill="#FFFFF6" />
+        <ellipse cx="250" cy="28" rx="48" ry="14" fill="#8EAAF0" opacity="0.9" />
+        <ellipse cx="290" cy="34" rx="28" ry="12" fill="#FFFFF6" opacity="0.85" />
+      </svg>
+      <div className="signature-gradient pointer-events-none absolute inset-x-0 bottom-0 h-8 opacity-80" aria-hidden />
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
+export function TaglineSlab({ className = "" }: { className?: string }) {
+  return (
+    <p className={`inline-block -rotate-2 bg-highlight px-2 py-1 font-display text-sm leading-none text-ink uppercase italic ${className}`}>
+      A daily bet on what&apos;s next.
+    </p>
   );
 }
 

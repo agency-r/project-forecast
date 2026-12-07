@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from "react";
-import { BottomNav, Header, HeaderFallback } from "./nav";
+import { Header, HeaderFallback } from "./nav";
 
 export function Shell({ children }: { children: ReactNode }) {
   return (
@@ -10,12 +10,9 @@ export function Shell({ children }: { children: ReactNode }) {
       <Suspense fallback={<HeaderFallback />}>
         <Header />
       </Suspense>
-      <main id="content" className="mx-auto w-full max-w-5xl px-4 pt-6 pb-28 md:px-6 md:pb-16">
+      <main id="content" className="mx-auto w-full max-w-5xl px-4 pt-3 pb-10 md:px-6">
         {children}
       </main>
-      <Suspense fallback={null}>
-        <BottomNav />
-      </Suspense>
     </>
   );
 }

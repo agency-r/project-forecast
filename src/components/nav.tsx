@@ -54,7 +54,7 @@ export function Header() {
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="inline-flex min-h-[var(--touch)] items-center gap-2">
             <Mark className="h-10 w-10" />
-            <Wordmark className="text-2xl md:text-3xl" />
+            <Wordmark className="text-3xl" />
           </Link>
           <div className="flex items-center gap-1">
             {user?.role === "admin" ? (
@@ -93,9 +93,7 @@ export function Header() {
           </div>
         </div>
         {quiet ? <p className="font-mono text-xs text-ink-soft">No alerts. The daily drop is the signal.</p> : null}
-        <div className="hidden md:block">
-          <TabRow pathname={pathname} />
-        </div>
+        <TabRow pathname={pathname} />
       </div>
     </header>
   );

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/client";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
+import { CloudSky, WireGlobe } from "./brand";
 import { EmptyState, ErrorState, LoadingBlock } from "./states";
 
 interface Squad {
@@ -56,7 +57,12 @@ export function SquadsView() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="font-display text-5xl italic">Squads</h1>
+      <CloudSky className="arrive rounded-[var(--radius-md)]">
+        <div className="flex items-end justify-between px-4 py-4">
+          <h1 className="font-display text-5xl italic leading-none">Squads</h1>
+          <WireGlobe className="h-12 w-12" />
+        </div>
+      </CloudSky>
       <p className="mt-3 text-lg leading-8 text-ink-soft">
         Invite-only desks. A link expires, and it can be revoked. Membership is unique. Weekly squad points are the sum of member points on the shared questions.
       </p>

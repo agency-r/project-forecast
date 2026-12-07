@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/client";
-import { StatusChip } from "./brand";
+import { Burst, StatusChip } from "./brand";
 import { Button } from "./ui/button";
 import { ConfirmDialog } from "./ui/dialog";
 import { ProbabilitySlider } from "./ui/slider";
@@ -28,6 +28,7 @@ export interface QuestionModel {
   isDemo: boolean;
   resolvedOutcome: "YES" | "NO" | null;
   marketPubkey: string | null;
+  forecastCount?: number;
 }
 
 export interface ForecastCardModel {
@@ -57,6 +58,7 @@ export function ForecastCard({
   const [reference, setReference] = useState<string | null>(null);
   const [referenceError, setReferenceError] = useState<string | null>(null);
   const [now, setNow] = useState<number | null>(null);
+  const [stamp, setStamp] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setNow(Date.now()), 0);
@@ -99,6 +101,9 @@ export function ForecastCard({
       });
       setDistribution(result.distribution);
       setOpen(false);
+      setStamp(true);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => setStamp(false), reduce ? 0 : 1100);
       void loadReference();
       onLocked?.();
     } catch (err) {
@@ -143,7 +148,13 @@ export function ForecastCard({
   }
 
   return (
-    <article className="rounded-[var(--radius-md)] border border-line bg-paper-raised p-5 shadow-[var(--shadow)]">
+    <article className="relative rounded-[var(--radius-md)] border border-line bg-paper-raised p-4 shadow-[var(--shadow)]">
+      {stamp ? (
+        <div className="stamp-in pointer-events-none absolute top-16 right-4 z-10 rounded-md border-4 border-ink bg-highlight px-3 py-1 font-display text-3xl text-ink uppercase italic">
+          <Burst className="mr-1 inline h-6 w-6" />
+          Locked
+        </div>
+      ) : null}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-mono text-xs tracking-[0.14em]">Q{index + 1} OF {total}</p>
         <span className="inline-flex min-h-8 items-center rounded-full bg-[#EFEFE8] px-3 font-mono text-xs">
@@ -158,6 +169,7 @@ export function ForecastCard({
         {question.resolvedOutcome ? <span className="font-mono text-xs">{question.resolvedOutcome}</span> : null}
       </div>
       <h2 className="mt-3 font-display text-3xl leading-tight md:text-4xl">{question.title}</h2>
+      <p className="mt-1 font-mono text-xs">{question.forecastCount ?? 0} called</p>
       <div className="mt-4 grid grid-cols-2 gap-2">
         <button
           type="button"
@@ -184,7 +196,7 @@ export function ForecastCard({
       </details>
 
       {mine ? (
-        <div className="mt-5 space-y-4">
+        <div className="arrive mt-4 space-y-4">
           <p className="font-mono text-sm">Locked at {mine.percent}% YES. It cannot be edited. This forecast is not on-chain.</p>
           <DistributionChart distribution={distribution} yours={mine.percent} />
           <ReferenceLine
@@ -218,14 +230,16 @@ export function ForecastCard({
           ) : (
             <>
               <p className="font-mono text-xs text-ink-soft">Set the exact chance of YES, 5 to 95. YES / NO only picks a direction.</p>
+              <div className="slider-live">
               <ProbabilitySlider value={percent} onChange={setPercent} />
+            </div>
               <div className="flex justify-between font-mono text-xs text-ink-soft">
                 <span>5% YES</span>
                 <span>95% YES</span>
               </div>
               {error ? <ErrorState message={error} /> : null}
               <div className="flex flex-col items-start gap-3">
-                <Button onClick={() => setOpen(true)}>Predict →</Button>
+                <Button className="w-full text-lg" onClick={() => setOpen(true)}>Predict →</Button>
                 <Link href={`/questions/${question.id}`} className="inline-flex min-h-[var(--touch)] items-center text-sm underline">
                   Question detail and devnet position
                 </Link>

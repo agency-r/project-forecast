@@ -7,7 +7,7 @@ const buttonStyles = cva(
   {
     variants: {
       variant: {
-        primary: "bg-accent text-accent-ink hover:bg-[var(--accent-pressed)]",
+        primary: "bg-cobalt text-white hover:bg-[var(--accent-pressed)]",
         secondary: "border border-line bg-paper-raised text-ink hover:bg-paper",
         ghost: "bg-transparent text-ink hover:bg-paper-raised",
         danger: "bg-danger text-white",

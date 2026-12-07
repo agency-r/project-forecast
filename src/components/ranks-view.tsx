@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/client";
+import { CloudSky, ExtrudedMark } from "./brand";
 import { EmptyState, ErrorState, LoadingBlock } from "./states";
 
 interface RankRow {
@@ -48,8 +49,15 @@ export function RanksView() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <p className="text-sm tracking-[0.18em] text-ink-soft uppercase">Week of {data.weekStart}</p>
-      <h1 className="mt-2 font-display text-5xl italic">Ranks</h1>
+      <CloudSky className="arrive rounded-[var(--radius-md)]">
+        <div className="flex items-end justify-between px-4 py-4">
+          <div>
+            <p className="font-mono text-xs">Week of {data.weekStart}</p>
+            <h1 className="font-display text-5xl italic leading-none">Ranks</h1>
+          </div>
+          <ExtrudedMark className="h-16 w-14" />
+        </div>
+      </CloudSky>
       <p className="mt-3 max-w-xl text-lg leading-8 text-ink-soft">
         Rank is the sum of points on the shared questions. You need 3 resolved calls. Ties share a rank. Participation and mean Brier loss sit beside the score, not inside it. Voids add neither points nor a question to the count.
       </p>
