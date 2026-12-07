@@ -15,7 +15,10 @@ export function Today() {
   function load() {
     api<{ demo: boolean; today: string; questions: ForecastCardModel[] }>("/api/questions")
       .then((data) => {
-        setCards(data.questions);
+        const now = Date.now();
+        const live = (card: ForecastCardModel) =>
+          card.question.status === "OPEN" && !card.question.paused && Date.parse(card.question.closeAt) > now;
+        setCards([...data.questions].sort((a, b) => Number(live(b)) - Number(live(a))));
         setDemo(data.demo);
         setToday(data.today);
         setError(null);
