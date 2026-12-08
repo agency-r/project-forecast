@@ -8,7 +8,7 @@ export const GET = handle(async (req) => {
   const direction = url.searchParams.get("direction");
   const amount = Number(url.searchParams.get("amount") ?? "0");
   try {
-    const { readMarket, quoteMarket } = await import("@/lib/solana/pm-amm");
+    const { readMarket, quoteMarket } = await import("@/lib/solana/pm-amm-server");
     if (direction && amount > 0) {
       const quoted = await quoteMarket(market, direction as "usdcToYes" | "usdcToNo", Math.round(amount));
       return Response.json({
