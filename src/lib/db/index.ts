@@ -237,11 +237,20 @@ async function seedDemoIfEmpty(db: Db): Promise<void> {
 
 /** Attach the finalized proof market when a demo question has no market yet. Does not overwrite an editor's link. */
 export async function linkVerifiedDevnetMarket(db: Db, now = Date.now()): Promise<void> {
+  const stamp = new Date(now).toISOString();
   await db.run(
     `update questions set market_pubkey = ?, updated_at = ?
      where id = ? and (market_pubkey is null or market_pubkey = '')`,
-    [PROOF_MARKET, new Date(now).toISOString(), "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1"],
+    [PROOF_MARKET, stamp, "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1"],
   );
+  const titles: [string, string][] = [
+    ["bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1", "Will SOL close green today?"],
+    ["bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2", "Will Solana avoid a major incident today?"],
+    ["bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb3", "Will this repo stay public through close?"],
+  ];
+  for (const [id, title] of titles) {
+    await db.run(`update questions set title = ?, updated_at = ? where id = ? and is_demo = ?`, [title, stamp, id, true]);
+  }
 }
 
 export async function seedDemo(db: Db, now = Date.now()): Promise<void> {
@@ -350,20 +359,20 @@ export async function seedDemo(db: Db, now = Date.now()): Promise<void> {
   const openQuestions = [
     {
       id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
-      title: "DEMO · SOL closes green",
+      title: "Will SOL close green today?",
       category: "Markets",
       rule: "DEMO fixture. Resolves YES if the editor's SOL/USD UTC daily candle (Coinbase SOL-USD) closes strictly above its open. A missing print voids the question. Evidence is the candle URL. This call is free-play and is not a trade. The linked devnet market is a resolved proof (YES), test mUSDC with zero monetary value, and it does not score this question.",
       market: PROOF_MARKET,
     },
     {
       id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2",
-      title: "DEMO · No major status incident",
+      title: "Will Solana avoid a major incident today?",
       category: "Network",
       rule: "DEMO fixture. Resolves YES if status.solana.com lists no new Major or Critical incident whose start falls before close. Evidence is the status history URL.",
     },
     {
       id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb3",
-      title: "DEMO · Repo stays public",
+      title: "Will this repo stay public through close?",
       category: "Desk",
       rule: "DEMO fixture. Resolves YES if this FORECAST repository's default branch is publicly readable at close. A 404 or takedown is NO. Evidence is the repository URL.",
     },

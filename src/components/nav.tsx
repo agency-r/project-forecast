@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Bell, UserRound } from "lucide-react";
 import { api } from "@/lib/client";
 import { cn } from "@/lib/cn";
-import { Mark, Wordmark } from "./brand";
+import { Wordmark } from "./brand";
 
 interface Me {
   id: string;
@@ -52,8 +52,7 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b border-line bg-bone">
       <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-2 md:px-6">
         <div className="flex items-center justify-between gap-3">
-          <Link href="/" className="inline-flex min-h-[var(--touch)] items-center gap-2">
-            <Mark className="h-10 w-10" />
+          <Link href="/" className="inline-flex min-h-[var(--touch)] items-center">
             <Wordmark className="text-4xl" />
           </Link>
           <div className="flex items-center gap-1">
@@ -102,9 +101,8 @@ export function Header() {
 export function HeaderFallback() {
   return (
     <header className="border-b border-line bg-bone">
-      <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-4">
-        <Mark className="h-10 w-10" />
-        <Wordmark className="text-2xl" />
+      <div className="mx-auto flex max-w-5xl items-center px-4 py-4">
+        <Wordmark className="text-3xl" />
       </div>
     </header>
   );

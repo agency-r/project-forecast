@@ -170,7 +170,7 @@ export function ForecastCard({
         {question.paused ? <span className="font-mono text-xs">Paused</span> : null}
         {question.resolvedOutcome ? <span className="font-mono text-xs">{question.resolvedOutcome}</span> : null}
       </div>
-      <h2 className="mt-3 font-display text-3xl leading-tight md:text-4xl">{question.title}</h2>
+      <h2 className="mt-3 font-display text-3xl leading-tight md:text-4xl">{displayTitle(question.title)}</h2>
       <p className="mt-1 font-mono text-xs">{question.forecastCount ?? 0} called</p>
       <div className="mt-4 grid grid-cols-2 gap-2">
         <button
@@ -262,6 +262,10 @@ export function ForecastCard({
       </details>
     </article>
   );
+}
+
+function displayTitle(title: string) {
+  return title.replace(/^DEMO\s*·\s*/i, "");
 }
 
 function describeReference(data: { price: number; resolved?: boolean; winner?: "yes" | "no" | null }) {

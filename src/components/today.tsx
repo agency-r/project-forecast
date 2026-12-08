@@ -8,7 +8,6 @@ import { EmptyState, ErrorState, LoadingBlock } from "./states";
 
 export function Today() {
   const [cards, setCards] = useState<ForecastCardModel[] | null>(null);
-  const [demo, setDemo] = useState(false);
   const [today, setToday] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -19,7 +18,6 @@ export function Today() {
         const live = (card: ForecastCardModel) =>
           card.question.status === "OPEN" && !card.question.paused && Date.parse(card.question.closeAt) > now;
         setCards([...data.questions].sort((a, b) => Number(live(b)) - Number(live(a))));
-        setDemo(data.demo);
         setToday(data.today);
         setError(null);
       })
@@ -35,9 +33,14 @@ export function Today() {
     <div className="mx-auto max-w-xl">
       <section className="arrive -mx-4 overflow-hidden md:-mx-0 md:rounded-[var(--radius-md)]">
         <CloudSky>
-          <div className="flex items-end justify-between gap-2 px-4 pt-2 pb-3">
-            <TaglineSlab className="text-base" />
-            <ExtrudedMark className="h-14 w-12 shrink-0" />
+          <div className="flex items-end justify-between gap-2 px-4 pt-4 pb-5">
+            <div>
+              <p className="wordmark text-5xl leading-none text-bone md:text-6xl">FORECAST</p>
+              <div className="mt-3">
+                <TaglineSlab className="text-lg" />
+              </div>
+            </div>
+            <ExtrudedMark className="h-28 w-24 shrink-0" />
           </div>
         </CloudSky>
         <div className="flex items-start gap-2 bg-bone px-4 pt-2 pb-1">
@@ -47,10 +50,7 @@ export function Today() {
           </p>
         </div>
       </section>
-      <p className="mt-1 font-mono text-[11px] text-ink-soft">
-        {today ? `${today} UTC` : "TODAY"} · Free. Not a wager. Not on-chain.
-        {demo ? " · DEMO rows stay out of production analytics." : ""}
-      </p>
+      <p className="mt-2 font-mono text-[11px] text-ink-soft">{today ? `${today} UTC` : "TODAY"}</p>
       <div className="mt-2 space-y-4">
         {error ? <ErrorState message={error} onRetry={load} /> : null}
         {!cards && !error ? <LoadingBlock label="Loading the drop…" /> : null}

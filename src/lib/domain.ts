@@ -215,8 +215,16 @@ export async function listToday(db: Db, userId: string | null, now = Date.now(),
     [day],
   );
   const questions = rows.map(mapQuestion).filter((question) => includeDemo || !question.isDemo);
+  const curated = [
+    "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+    "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2",
+    "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb3",
+  ];
+  const byId = new Map(questions.map((question) => [question.id, question]));
+  const drop = curated.map((id) => byId.get(id)).filter((question): question is Question => Boolean(question));
+  const chosen = (drop.length > 0 ? drop : questions.filter((question) => question.status === "OPEN" && Date.parse(question.closeAt) > now)).slice(0, 3);
   const cards: QuestionCard[] = [];
-  for (const question of questions) cards.push(await attachCard(db, question, userId, includeDemo));
+  for (const question of chosen) cards.push(await attachCard(db, question, userId, includeDemo));
   return cards;
 }
 
