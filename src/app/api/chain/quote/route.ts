@@ -7,8 +7,8 @@ export const GET = handle(async (req) => {
   if (!market) throw new AppError(400, "market", "A devnet market address is required.");
   const direction = url.searchParams.get("direction");
   const amount = Number(url.searchParams.get("amount") ?? "0");
-  const { readMarket, quoteMarket } = await import("@/lib/solana/pm-amm");
   try {
+    const { readMarket, quoteMarket } = await import("@/lib/solana/pm-amm");
     if (direction && amount > 0) {
       const quoted = await quoteMarket(market, direction as "usdcToYes" | "usdcToNo", Math.round(amount));
       return Response.json({
