@@ -8,7 +8,9 @@
  */
 import { createRequire } from "node:module";
 import { musdcMint, programId, solanaRpcUrl } from "./constants";
-import { marketState, minOutput, quoteSwap, type SwapDirection } from "./pm-amm-helpers";
+import { marketState, minOutput, quoteSwap } from "./pm-amm-helpers";
+
+type SwapDirection = "usdcToYes" | "usdcToNo" | "yesToUsdc" | "noToUsdc" | "yesToNo" | "noToYes";
 
 const require = createRequire(import.meta.url);
 const { PmAmmClient } = require("@pm-amm/sdk") as {
