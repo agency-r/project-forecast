@@ -150,7 +150,7 @@ export function ForecastCard({
   }
 
   return (
-    <article className="relative rounded-[var(--radius-md)] border border-line bg-paper-raised p-4 shadow-[var(--shadow)]">
+    <article className="relative min-w-0 max-w-full rounded-[var(--radius-md)] border border-line bg-paper-raised p-4 shadow-[var(--shadow)]">
       {stamp ? (
         <div className="stamp-in pointer-events-none absolute top-16 right-4 z-10 rounded-md border-4 border-ink bg-highlight px-3 py-1 font-display text-3xl text-ink uppercase italic">
           <Burst className="mr-1 inline h-6 w-6" />

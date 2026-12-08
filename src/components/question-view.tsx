@@ -24,7 +24,7 @@ export function QuestionView({ id }: { id: string }) {
   if (error) return <ErrorState message={error} />;
   if (!card) return <LoadingBlock label="Opening the question…" />;
   return (
-    <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
+    <div className="mx-auto grid min-w-0 max-w-5xl gap-6 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
       <ForecastCard card={card} />
       <DevnetPanel questionId={card.question.id} marketPubkey={card.question.marketPubkey} />
     </div>

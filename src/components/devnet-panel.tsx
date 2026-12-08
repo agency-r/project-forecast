@@ -162,18 +162,18 @@ export function DevnetPanel({ questionId, marketPubkey }: { questionId: string; 
   }
 
   return (
-    <section className="rounded-[var(--radius-md)] border border-accent/30 bg-paper-raised p-5">
+    <section className="min-w-0 max-w-full rounded-[var(--radius-md)] border border-accent/30 bg-paper-raised p-5">
       <p className="text-xs tracking-[0.18em] text-accent uppercase">Devnet · test mUSDC · zero monetary value</p>
       <h2 className="mt-2 font-display text-3xl">Devnet position</h2>
       <p className="mt-2 text-sm leading-6 text-ink-soft">
         This panel trades the pm-AMM on Solana devnet. It is separate from free-play points. mUSDC is play money. A forecast is never implied to be on-chain.
       </p>
       {market === PROOF_MARKET ? (
-        <p className="mt-3 break-words text-sm leading-6">
+        <p className="mt-3 text-sm leading-6 break-all">
           Linked market {PROOF_MARKET} is a finalized devnet proof (resolved YES). It is not a live book for this free-play question. Evidence is in docs/solana-evidence.md.
         </p>
       ) : null}
-      <div className="mt-4 flex gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
         <Button variant={mode === "burner" ? "primary" : "secondary"} onClick={() => setMode("burner")}>
           Burner wallet
         </Button>
@@ -206,7 +206,7 @@ export function DevnetPanel({ questionId, marketPubkey }: { questionId: string; 
         Size in mUSDC
       </label>
       <Input id="amount" inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)} />
-      <div className="mt-4 flex gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
         <Button variant={direction === "usdcToYes" ? "primary" : "secondary"} onClick={() => setDirection("usdcToYes")}>
           Buy YES
         </Button>
